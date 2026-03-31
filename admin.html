@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <title>Donana | Admin</title>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-mark">D</span>
+        <div>
+          <p class="brand-name">Donana</p>
+          <p class="brand-tagline">Área Administrativa</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Navegação admin">
+        <a href="./index.html">Voltar ao site</a>
+        <button class="button button-outline" id="logout-button" type="button">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Calendário de disponibilidade</h2>
+        <p>Selecione uma data para marcar disponível ou indisponível e definir o valor da diária.</p>
+      </div>
+
+      <div class="admin-layout">
+        <section class="admin-calendar">
+          <div class="calendar-header">
+            <button class="calendar-nav" type="button" data-cal-nav="prev" aria-label="Mês anterior">‹</button>
+            <p class="calendar-title" id="admin-calendar-title">Mês</p>
+            <button class="calendar-nav" type="button" data-cal-nav="next" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="calendar-grid" id="admin-calendar-grid" aria-live="polite"></div>
+          <p class="calendar-legend">
+            <span class="legend available"></span> Disponível
+            <span class="legend unavailable"></span> Indisponível
+          </p>
+        </section>
+
+        <aside class="admin-panel">
+          <h3>Detalhes da data</h3>
+          <p class="admin-selected" id="selected-date">Selecione um dia no calendário.</p>
+          <form id="admin-form" class="admin-form">
+            <label>
+              Status
+              <select name="status">
+                <option value="available">Disponível</option>
+                <option value="unavailable">Indisponível</option>
+              </select>
+            </label>
+            <label>
+              Valor da diária (R$)
+              <input type="number" name="price" min="0" step="10" placeholder="320">
+            </label>
+            <div class="admin-fieldset">
+              <p class="fieldset-title">Hóspedes</p>
+              <label>
+                Adultos
+                <input type="number" name="adults" min="0" max="10" step="1" placeholder="2">
+              </label>
+              <label>
+                Crianças
+                <input type="number" name="children" min="0" max="10" step="1" placeholder="1">
+              </label>
+            </div>
+            <div class="admin-fieldset">
+              <p class="fieldset-title">Horários</p>
+              <label>
+                Check-in
+                <input type="time" name="checkinTime">
+              </label>
+              <label class="checkbox-line">
+                <input type="checkbox" name="isCheckin">
+                Marcar como dia de chegada
+              </label>
+              <label>
+                Check-out
+                <input type="time" name="checkoutTime">
+              </label>
+              <label class="checkbox-line">
+                <input type="checkbox" name="isCheckout">
+                Marcar como dia de saída
+              </label>
+            </div>
+            <button class="button" type="submit">Salvar</button>
+            <p class="login-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <div class="admin-summary" id="admin-summary">
+            <h4>Resumo da data</h4>
+            <p>Selecione um dia para ver os detalhes.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="./scripts/admin.js"></script>
+</body>
+</html>

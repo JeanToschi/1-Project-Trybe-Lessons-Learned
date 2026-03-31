@@ -1,64 +1,193 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width"/>
-    <link rel="stylesheet" href="./style.css">
-    <title>Projeto</title>
+  <meta charset="UTF-8"  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <title>Donana | Pousada</title>
 </head>
 <body>
-    <header id="cabecalho">
-        <h1 id="titulo">Lições aprendidas - Trybe!</h1>
-    </header>
-    <img id="minha_foto" src="./minha-foto.jpeg" alt="Foto de perfil da Rita Moura">
-    <a href="https://www.betrybe.com/" target="_blank">Trybe</a>
-    <ol id="licoes_aprendidas">
-        <li>Sempre colaborar.</li>
-        <li>Sempre comitar, pois é uma boa prática.</li>
-        <li>Usar git status, para não fazer coisa errada.</li>
-        <li>Básico HTML.</li>
-        <li>Básico CSS.</li>
-        <li>HTML semântico</li>
-        <li>Git e GitHub.</li>
-        <li>Como ter um LinkedIn campeão.</li>
-        <li>Boas práticas no Slack.</li>
-        <li>Boas práticas no Zoom.</li>
-    </ol>
-    <ul id="licoes_a_aprender">
-        <li>Soft skills.</li>
-        <li>JavaScript.</li>
-        <li>Flexbox.</li>
-        <li>JavaScrip ES6.</li>
-        <li>Responsivo.</li>
-        <li>Lógica de Porgramação.</li>
-        <li>Algoritmo.</li>
-        <li>Web storage.</li>
-        <li>DOM</li>
-        <li>Mobile First.</li>
-    </ul>
-    <article class="lado-esquerdo">
-        <p>Caros amigos, meu nome é Rita. Sou uma futura pessoa desenvolvedora, iniciei minha caminhada na Trybe esse ano e pretendo aproveitar ao máximo. Até aqui já conquistei muitos aprendizados em Git, Github, HTML, CSS, estou aprimorando minha comunicação, colaboração, disciplina, organização e sei que ainda tem muito conhecimento para adquirir.</p>
-    </article>
-    <aside class="lado-direito">
-       <p>Sou carioca de nascimento, mas mineira de coração, uma pessoa fácil de lidar, me adapto rápido e sou colaborativa.</p> 
-    </aside>
-    <table>
-        <tr>
-          <th>HTML</th>
-          <th>CSS</th>
-          <th>JavaScrip</th>
-        </tr>
-        <tr>
-          <td>Primeiras tags</td>
-          <td>Primeiras tags</td>
-          <td>Primeiras tags</td>
-        </tr>
-        <tr>
-          <td>head, body, h1, title</td>
-          <td>style, width, background</td>
-          <td>ainda não cheguei lá</td>
-        </tr>
-    </table>
-    <footer id="rodape"></footer>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-mark">D</span>
+        <div>
+          <p class="brand-name">Donana</p>
+          <p class="brand-tagline">Pousada & Experiência</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#comodidades">Comodidades</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="button button-outline" href="#admin">Área Admin</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <div>
+          <p class="eyebrow">Refúgio acolhedor no coração da serra</p>
+          <h1 id="hero-title">Sua pausa favorita, com o cuidado que só a Donana tem.</h1>
+          <p class="hero-text">
+            Suítes confortáveis, café da manhã artesanal e um clima de casa de vó com vista para o verde.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#contato">Reservar agora</a>
+            <a class="button button-ghost" href="#sobre">Conhecer a pousada</a>
+          </div>
+          <div class="hero-details">
+            <div>
+              <p class="detail-label">Check-in</p>
+              <p class="detail-value">14:00</p>
+            </div>
+            <div>
+              <p class="detail-label">Check-out</p>
+              <p class="detail-value">12:00</p>
+            </div>
+            <div>
+              <p class="detail-label">Capacidade</p>
+              <p class="detail-value">Até 6 pessoas</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card calendar-card">
+          <p class="card-title">Calendário público</p>
+          <p class="card-subtitle">Disponível ou indisponível + valor da diária.</p>
+          <div class="calendar-header">
+            <button class="calendar-nav" type="button" data-cal-nav="prev" aria-label="Mês anterior">‹</button>
+            <p class="calendar-title" id="public-calendar-title">Mês</p>
+            <button class="calendar-nav" type="button" data-cal-nav="next" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="calendar-grid" id="public-calendar-grid" aria-live="polite"></div>
+          <p class="calendar-legend">
+            <span class="legend available"></span> Disponível
+            <span class="legend unavailable"></span> Indisponível
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sobre a Donana</h2>
+          <p>Um lugar simples, elegante e com alma de casa. Aqui, cada detalhe foi pensado para desacelerar.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>História</h3>
+            <p>Inspirada nas memórias afetivas das férias em família, a Donana nasceu para acolher.</p>
+          </article>
+          <article class="card">
+            <h3>Ambiente</h3>
+            <p>Jardins, lareira acesa e varandas com rede. Um convite para descansar.</p>
+          </article>
+          <article class="card">
+            <h3>Experiência</h3>
+            <p>Comida caseira, cafezinho passado na hora e atendimento atento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comodidades" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Comodidades</h2>
+          <p>Pequenos luxos que fazem diferença no dia a dia da estadia.</p>
+        </div>
+        <div class="grid-4">
+          <div class="pill">Café artesanal</div>
+          <div class="pill">Piscina aquecida</div>
+          <div class="pill">Roupas de cama premium</div>
+          <div class="pill">Espaço kids</div>
+          <div class="pill">Trilhas guiadas</div>
+          <div class="pill">Spa & massagem</div>
+          <div class="pill">Bicicletas</div>
+          <div class="pill">Estacionamento</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="localizacao" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Localização</h2>
+          <p>Estamos a 12 minutos do centro e perto das principais trilhas da região.</p>
+        </div>
+        <div class="location-box">
+          <div>
+            <h3>Como chegar</h3>
+            <p>Rodovia BR-XXX, km 12. Estrada sinalizada, acesso fácil e seguro.</p>
+            <ul class="list">
+              <li>Transfer disponível sob consulta</li>
+              <li>Check-in facilitado</li>
+              <li>Estacionamento no local</li>
+            </ul>
+          </div>
+          <div class="map-placeholder" role="img" aria-label="Mapa ilustrativo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contato</h2>
+          <p>Quer reservar ou tirar dúvidas? Fale com a gente.</p>
+        </div>
+        <div class="contact-box">
+          <div>
+            <p class="contact-label">Telefone</p>
+            <p class="contact-value">(00) 90000-0000</p>
+          </div>
+          <div>
+            <p class="contact-label">E-mail</p>
+            <p class="contact-value">contato@donana.com.br</p>
+          </div>
+          <div>
+            <p class="contact-label">Endereço</p>
+            <p class="contact-value">Rua das Hortênsias, 45</p>
+          </div>
+          <a class="button" href="#admin">Acessar área administrativa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section admin-callout">
+      <div class="container admin-content">
+        <div>
+          <h2>Área Administrativa</h2>
+          <p>Espaço reservado para a equipe gerenciar disponibilidade, valores e reservas.</p>
+        </div>
+        <form class="login-form" id="login-form">
+          <label>
+            Usuário
+            <input type="text" name="username" autocomplete="username" required>
+          </label>
+          <label>
+            Senha
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+          <button class="button button-dark" type="submit">Entrar</button>
+          <p class="login-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>Donana Pousada © 2024. Todos os direitos reservados.</p>
+      <p class="footer-note">Projeto em evolução com novas funcionalidades.</p>
+    </div>
+  </footer>
+  <script src="./scripts/main.js"></script>
 </body>
 </html>
